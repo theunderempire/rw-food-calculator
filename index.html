@@ -20,12 +20,17 @@
             <h3>Colonists</h3>
             <div class="field">
               <label for="colonist_name">Colonist Name</label>
-              <input name="colonist_name" type="text" />
+              <input id="colonist_name" name="colonist_name" type="text" />
             </div>
 
             <div class="field">
               <label for="colonist_nutrition">Colonist Nutrition</label>
-              <input type="number" name="colonist_nutrition" step="0.01" />
+              <input
+                type="number"
+                id="colonist_nutrition"
+                name="colonist_nutrition"
+                step="0.01"
+              />
             </div>
             <button type="submit">Submit</button>
           </form>
@@ -38,7 +43,7 @@
             <h3>Crops</h3>
             <div class="field">
               <label for="crop_type">Crop Type</label>
-              <select name="crop_type">
+              <select name="crop_type" id="crop_type">
                 <option value="corn">Corn</option>
                 <option value="potato">Potato</option>
                 <option value="rice">Rice</option>
@@ -48,12 +53,12 @@
 
             <div class="field">
               <label for="fertility_perc">Fertility %</label>
-              <input type="number" name="fertility_perc" />
+              <input type="number" name="fertility_perc" id="fertility_perc" />
             </div>
 
             <div class="field">
               <label for="num_tiles">Number of Tiles</label>
-              <input type="number" name="num_tiles" />
+              <input type="number" name="num_tiles" id="num_tiles" />
             </div>
 
             <button type="submit">Submit</button>
@@ -74,7 +79,6 @@
     </div>
 
     <script src="./js/colonist.js"></script>
-    <script src="./js/crop.js"></script>
     <script src="./js/cropEntry.js"></script>
     <script src="./js/calculator.js"></script>
   </body>

@@ -1,6 +1,6 @@
 class Colonist {
   constructor(name, nutrition) {
     this.name = name;
-    this.nutrition = nutrition;
+    this.nutrition = parseFloat(nutrition);
   }
 }

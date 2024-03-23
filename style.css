@@ -1,0 +1,32 @@
+* {
+  box-sizing: border-box;
+}
+
+.container {
+  margin: 30px auto;
+  max-width: 1000px;
+  width: 100%;
+}
+
+.forms_container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+.colonists_container,
+.crops_container {
+  display: flex;
+}
+
+.crops_container {
+  flex-direction: row-reverse;
+}
+
+#colonist_output_display,
+#crop_output_display {
+  width: 200px;
+}

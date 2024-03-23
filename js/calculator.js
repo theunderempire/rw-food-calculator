@@ -1,17 +1,17 @@
 (function () {
   const colonistForm = $("#add_colonist_form");
-  const cropForm = $("#add_crop_form");
-  const colonistOutputDisplay = $("#colonist_output_display");
   const colonistNameField = $("#colonist_name");
   const colonistNutritionField = $("#colonist_nutrition");
-  const cropTypeField = $("#crop_type");
+  const colonistOutputDisplay = $("#colonist_output_display");
   const cropFertilityField = $("#fertility_perc");
-  const cropTilesField = $("#num_tiles");
+  const cropForm = $("#add_crop_form");
   const cropOutputDisplay = $("#crop_output_display");
+  const cropTilesField = $("#num_tiles");
+  const cropTypeField = $("#crop_type");
   const mealsNeededPerDay = $("#meals_needed_per_day");
+  const mealsPerDay = $("#meals_yield_per_day");
   const nutritionNeededPerDay = $("#nutrition_needed_per_day");
   const yieldPerDay = $("#yield_per_day");
-  const mealsPerDay = $("#meals_yield_per_day");
 
   const storageKey = "rw-crop-calculator";
   const colonists = [];
@@ -30,13 +30,6 @@
   function clearForms() {
     colonistForm.trigger("reset");
     cropForm.trigger("reset");
-  }
-
-  function deleteCrop(e) {
-    const i = $(e.target).attr("data-idx");
-
-    crops.splice(i, 1);
-    updateDisplay();
   }
 
   function deleteColonist(e) {
@@ -69,10 +62,8 @@
     editingCrop.isEditing = true;
     editingCrop.idx = i;
 
-    console.log(crops[i]);
-
     cropTypeField.val(crops[i].type);
-    cropFertilityField.val(crops[i].fertility);
+    cropFertilityField.val(crops[i].fertility * 100);
     cropTilesField.val(crops[i].tiles);
   }
 
@@ -108,6 +99,13 @@
 
     const json = JSON.stringify(storage);
     localStorage.setItem(storageKey, json);
+  }
+
+  function updateDisplay() {
+    updateColonistsDisplay();
+    updateCropsDisplay();
+    clearForms();
+    saveToLocalStorage();
   }
 
   function updateColonistsDisplay() {
@@ -165,13 +163,6 @@
     $(".delete_crop").on("click", deleteCrop);
   }
 
-  function updateDisplay() {
-    updateColonistsDisplay();
-    updateCropsDisplay();
-    clearForms();
-    saveToLocalStorage();
-  }
-
   colonistForm.on("submit", (e) => {
     e.preventDefault();
 
@@ -193,22 +184,17 @@
     e.preventDefault();
 
     const formData = cropForm.serializeArray();
+    const newCropEntry = new CropEntry(
+      formData[0].value,
+      editingCrop.isEditing ? parseFloat(formData[1].value) : formData[1].value,
+      formData[2].value
+    );
 
-    if (editingCrop) {
-      const newCropEntry = new CropEntry(
-        formData[0].value,
-        parseFloat(formData[1].value) * 100,
-        formData[2].value
-      );
+    if (editingCrop.isEditing) {
       crops[editingCrop.idx] = newCropEntry;
       editingCrop.isEditing = false;
       editingCrop.idx = null;
     } else {
-      const newCropEntry = new CropEntry(
-        formData[0].value,
-        formData[1].value,
-        formData[2].value
-      );
       crops.push(newCropEntry);
     }
 

@@ -35,10 +35,12 @@ select {
 
 .profile {
   cursor: pointer;
+  padding: 5px;
 }
 
 .profile.selected {
   background: #ebebf0;
+  color: #14161a;
 }
 
 .forms_container {

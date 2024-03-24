@@ -127,7 +127,6 @@
     colonists = selectedProfile.colonists;
     crops = selectedProfile.crops;
 
-    console.log("set");
     $profileNameInput.on("input", () => {
       profiles[currentProfileIndex].name = $profileNameInput.val();
       updateDisplay();

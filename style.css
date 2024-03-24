@@ -2,10 +2,31 @@
   box-sizing: border-box;
 }
 
+.flex {
+  display: flex;
+}
+
 .container {
+  display: flex;
+  justify-content: center;
   margin: 30px auto;
-  max-width: 1000px;
+  max-width: 1500px;
+  min-height: 600px;
   width: 100%;
+}
+
+#profiles_list {
+  border: 1px solid black;
+  height: 100%;
+  width: 100%;
+}
+
+.profile {
+  cursor: pointer;
+}
+
+.profile.selected {
+  background: #ddd;
 }
 
 .forms_container {
@@ -17,9 +38,16 @@
   margin-bottom: 20px;
 }
 
+.profiles_container,
 .colonists_container,
 .crops_container {
   display: flex;
+}
+
+.profiles_container {
+  flex: 0 0 200px;
+  flex-direction: column;
+  margin-right: 20px;
 }
 
 .crops_container {
@@ -29,4 +57,9 @@
 #colonist_output_display,
 #crop_output_display {
   width: 200px;
+}
+
+#empty_content {
+  background: #ddd;
+  width: 100%;
 }

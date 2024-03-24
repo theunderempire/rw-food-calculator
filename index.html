@@ -14,72 +14,91 @@
   </head>
   <body>
     <div class="container">
-      <div class="forms_container">
-        <div class="colonists_container">
-          <form id="add_colonist_form">
-            <h3>Colonists</h3>
-            <div class="field">
-              <label for="colonist_name">Colonist Name</label>
-              <input id="colonist_name" name="colonist_name" type="text" />
-            </div>
+      <div class="profiles_container">
+        <h3>Profiles</h3>
+        <div class="profile_actions">
+          <button id="create_new_profile">Create Profile</button>
+        </div>
+        <div id="profiles_list"></div>
+      </div>
+      <div id="active_profile">
+        <div class="forms_container">
+          <div class="colonists_container">
+            <form id="add_colonist_form">
+              <h3>Colonists</h3>
+              <div class="field">
+                <label for="colonist_name">Colonist Name</label>
+                <input id="colonist_name" name="colonist_name" type="text" />
+              </div>
 
-            <div class="field">
-              <label for="colonist_nutrition">Colonist Nutrition</label>
-              <input
-                type="number"
-                id="colonist_nutrition"
-                name="colonist_nutrition"
-                step="0.01"
-              />
-            </div>
-            <button type="submit">Submit</button>
-          </form>
+              <div class="field">
+                <label for="colonist_nutrition">Colonist Nutrition</label>
+                <input
+                  type="number"
+                  id="colonist_nutrition"
+                  name="colonist_nutrition"
+                  step="0.01"
+                />
+              </div>
+              <button type="submit">Submit</button>
+            </form>
 
-          <div id="colonist_output_display"></div>
+            <div id="colonist_output_display"></div>
+          </div>
+
+          <div class="crops_container">
+            <form id="add_crop_form">
+              <h3>Crops</h3>
+              <div class="field">
+                <label for="crop_type">Crop Type</label>
+                <select name="crop_type" id="crop_type">
+                  <option value="corn">Corn</option>
+                  <option value="potato">Potato</option>
+                  <option value="rice">Rice</option>
+                  <option value="strawberry">Strawberry</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="fertility_perc">Fertility %</label>
+                <input
+                  type="number"
+                  name="fertility_perc"
+                  id="fertility_perc"
+                />
+              </div>
+
+              <div class="field">
+                <label for="num_tiles">Number of Tiles</label>
+                <input type="number" name="num_tiles" id="num_tiles" />
+              </div>
+
+              <button type="submit">Submit</button>
+            </form>
+
+            <div id="crop_output_display"></div>
+          </div>
         </div>
 
-        <div class="crops_container">
-          <form id="add_crop_form">
-            <h3>Crops</h3>
-            <div class="field">
-              <label for="crop_type">Crop Type</label>
-              <select name="crop_type" id="crop_type">
-                <option value="corn">Corn</option>
-                <option value="potato">Potato</option>
-                <option value="rice">Rice</option>
-                <option value="strawberry">Strawberry</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="fertility_perc">Fertility %</label>
-              <input type="number" name="fertility_perc" id="fertility_perc" />
-            </div>
-
-            <div class="field">
-              <label for="num_tiles">Number of Tiles</label>
-              <input type="number" name="num_tiles" id="num_tiles" />
-            </div>
-
-            <button type="submit">Submit</button>
-          </form>
-
-          <div id="crop_output_display"></div>
+        <div class="data_container">
+          <div>
+            Nutrition Needed / Day <span id="nutrition_needed_per_day">0</span>
+          </div>
+          <div>Meals Needed / Day <span id="meals_needed_per_day">0</span></div>
+          <div>Yield / Day <span id="yield_per_day">0</span></div>
+          <div>
+            Raw Nutrition / Day <span id="raw_nutrition_per_day">0</span>
+          </div>
+          <div>Meals / Day <span id="meals_yield_per_day">0</span></div>
         </div>
       </div>
-
-      <div class="data_container">
-        <div>
-          Nutrition Needed / Day <span id="nutrition_needed_per_day">0</span>
-        </div>
-        <div>Meals Needed / Day <span id="meals_needed_per_day">0</span></div>
-        <div>Yield / Day <span id="yield_per_day">0</span></div>
-        <div>Meals / Day <span id="meals_yield_per_day">0</span></div>
-      </div>
+      <div id="empty_content"></div>
     </div>
 
     <script src="./js/colonist.js"></script>
+    <script src="./js/crop.js"></script>
     <script src="./js/cropEntry.js"></script>
+    <script src="./js/profile.js"></script>
     <script src="./js/calculator.js"></script>
   </body>
 </html>

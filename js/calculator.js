@@ -1,21 +1,30 @@
 (function () {
+  const activeProfile = $("#active_profile");
   const colonistForm = $("#add_colonist_form");
   const colonistNameField = $("#colonist_name");
   const colonistNutritionField = $("#colonist_nutrition");
   const colonistOutputDisplay = $("#colonist_output_display");
+  const createProfileBtn = $("#create_new_profile");
   const cropFertilityField = $("#fertility_perc");
   const cropForm = $("#add_crop_form");
   const cropOutputDisplay = $("#crop_output_display");
   const cropTilesField = $("#num_tiles");
   const cropTypeField = $("#crop_type");
+  const emptyContent = $("#empty_content");
   const mealsNeededPerDay = $("#meals_needed_per_day");
   const mealsPerDay = $("#meals_yield_per_day");
   const nutritionNeededPerDay = $("#nutrition_needed_per_day");
+  const profilesList = $("#profiles_list");
+  const rawNutritionPerDay = $("#raw_nutrition_per_day");
   const yieldPerDay = $("#yield_per_day");
 
   const storageKey = "rw-crop-calculator";
-  const colonists = [];
-  const crops = [];
+
+  let profiles = [];
+  let colonists = [];
+  let crops = [];
+
+  let currentProfileIndex = -1;
 
   let editingColonist = {
     isEditing: false,
@@ -27,27 +36,37 @@
     idx: null,
   };
 
+  function checkProfile() {
+    if (!profiles.length || currentProfileIndex === -1) {
+      activeProfile.hide();
+      emptyContent.show();
+    } else {
+      emptyContent.hide();
+      activeProfile.show();
+    }
+  }
+
   function clearForms() {
     colonistForm.trigger("reset");
     cropForm.trigger("reset");
   }
 
   function deleteColonist(e) {
-    const i = $(e.target).attr("data-idx");
+    const i = getIndexFromElement(e);
 
     colonists.splice(i, 1);
     updateDisplay();
   }
 
   function deleteCrop(e) {
-    const i = $(e.target).attr("data-idx");
+    const i = getIndexFromElement(e);
 
     crops.splice(i, 1);
     updateDisplay();
   }
 
   function editColonist(e) {
-    const i = $(e.target).attr("data-idx");
+    const i = getIndexFromElement(e);
 
     editingColonist.isEditing = true;
     editingColonist.idx = i;
@@ -57,7 +76,7 @@
   }
 
   function editCrop(e) {
-    const i = $(e.target).attr("data-idx");
+    const i = getIndexFromElement(e);
 
     editingCrop.isEditing = true;
     editingCrop.idx = i;
@@ -67,24 +86,35 @@
     cropTilesField.val(crops[i].tiles);
   }
 
+  function getIndexFromElement(e) {
+    return parseInt($(e.target).attr("data-idx"));
+  }
+
   function loadFromLocalStorage() {
     const jsonData = localStorage.getItem(storageKey);
 
     if (jsonData) {
       const data = JSON.parse(jsonData);
 
-      for (let colonist of data.colonists) {
-        colonists.push(new Colonist(colonist.name, colonist.nutrition));
-      }
+      for (let profile of data.profiles) {
+        let newCrops = [];
+        let newColonists = [];
 
-      for (let cropEntry of data.crops) {
-        crops.push(
-          new CropEntry(
-            cropEntry.type,
-            cropEntry.fertility * 100,
-            cropEntry.tiles
-          )
-        );
+        for (let colonist of profile.colonists) {
+          newColonists.push(new Colonist(colonist.name, colonist.nutrition));
+        }
+
+        for (let cropEntry of profile.crops) {
+          newCrops.push(
+            new CropEntry(
+              cropEntry.type,
+              cropEntry.fertility * 100,
+              cropEntry.tiles
+            )
+          );
+        }
+
+        profiles.push(new Profile(profile.name, newColonists, newCrops));
       }
     }
 
@@ -93,15 +123,27 @@
 
   function saveToLocalStorage() {
     const storage = {
-      colonists,
-      crops,
+      profiles,
     };
 
     const json = JSON.stringify(storage);
     localStorage.setItem(storageKey, json);
   }
 
+  function selectProfile(index) {
+    const selectedProfile = profiles[index];
+
+    currentProfileIndex = index;
+
+    colonists = selectedProfile.colonists;
+    crops = selectedProfile.crops;
+
+    updateDisplay();
+  }
+
   function updateDisplay() {
+    checkProfile();
+    updateProfileDisplay();
     updateColonistsDisplay();
     updateCropsDisplay();
     clearForms();
@@ -140,12 +182,14 @@
     $(".delete_crop").off("click");
 
     let totalYield = 0;
+    let rawNutrition = 0;
     cropOutputDisplay.empty();
 
     for (const idx in crops) {
       const cropEntry = crops[idx];
 
       totalYield += cropEntry.getYieldPerDay();
+      rawNutrition += cropEntry.getNutritionPerDay();
 
       cropOutputDisplay.append(
         `<div class="crop_wrapper">
@@ -158,9 +202,29 @@
 
     yieldPerDay.text(totalYield);
     mealsPerDay.text(Math.floor(totalYield / 10));
+    rawNutritionPerDay.text(rawNutrition);
 
     $(".edit_crop").on("click", editCrop);
     $(".delete_crop").on("click", deleteCrop);
+  }
+
+  function updateProfileDisplay() {
+    let i = 0;
+
+    profilesList.empty();
+    for (const profile of profiles) {
+      const profileHTML = `<div class="profile${
+        i === currentProfileIndex ? " selected" : ""
+      }" data-idx="${i}">${profile.name}</div>`;
+      profilesList.append(profileHTML);
+      i++;
+    }
+
+    $(".profile").on("click", (e) => {
+      const selectedIndex = getIndexFromElement(e);
+
+      selectProfile(selectedIndex);
+    });
   }
 
   colonistForm.on("submit", (e) => {
@@ -178,6 +242,13 @@
     }
 
     updateDisplay();
+  });
+
+  createProfileBtn.on("click", () => {
+    const newProfile = new Profile(`Profile ${profiles.length}`, [], []);
+    profiles.push(newProfile);
+    currentProfileIndex = profiles.length - 1;
+    selectProfile(currentProfileIndex);
   });
 
   cropForm.on("submit", (e) => {

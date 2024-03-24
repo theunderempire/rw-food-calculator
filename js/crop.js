@@ -22,6 +22,7 @@ class Crop {
 }
 
 const CORN = new Crop(11.3, 1, 22, 0.4);
+const HAYGRASS = new Crop(7, 0.6, 18, 0.6);
 const POTATO = new Crop(5.8, 0.4, 11, 0.25);
 const RICE = new Crop(3, 1, 6, 0.175);
 const STRAWBERRY = new Crop(4.6, 1, 8, 0.2);

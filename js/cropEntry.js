@@ -9,6 +9,8 @@ class CropEntry {
     switch (cropName) {
       case "corn":
         return CORN;
+      case "haygrass":
+        return HAYGRASS;
       case "potato":
         return POTATO;
       case "rice":

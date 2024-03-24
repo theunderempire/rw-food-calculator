@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>Rimworld Food Calculator</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.0/css/bulma.min.css"
+    />
     <link rel="stylesheet" href="style.css" />
     <script
       src="https://code.jquery.com/jquery-3.7.1.min.js"
@@ -12,35 +16,44 @@
       crossorigin="anonymous"
     ></script>
   </head>
-  <body>
+  <body data-theme="dark">
+    <div class="header title is-3">Rimworld Food Calculator</div>
     <div class="container">
-      <div class="profiles_container">
-        <h3>Profiles</h3>
+      <div class="profiles_container box mb-0">
+        <h3 class="subtitle">Profiles</h3>
         <div class="profile_actions">
-          <button id="create_new_profile">Create Profile</button>
+          <button class="button" id="create_new_profile">Create Profile</button>
         </div>
         <div id="profiles_list"></div>
       </div>
       <div id="active_profile">
-        <div class="forms_container">
+        <div class="forms_container box">
           <div class="colonists_container">
             <form id="add_colonist_form">
-              <h3>Colonists</h3>
+              <h3 class="subtitle">Colonists</h3>
               <div class="field">
-                <label for="colonist_name">Colonist Name</label>
-                <input id="colonist_name" name="colonist_name" type="text" />
+                <label class="label" for="colonist_name">Colonist Name</label>
+                <input
+                  class="input"
+                  id="colonist_name"
+                  name="colonist_name"
+                  type="text"
+                />
               </div>
 
               <div class="field">
-                <label for="colonist_nutrition">Colonist Nutrition</label>
+                <label class="label" for="colonist_nutrition"
+                  >Colonist Nutrition</label
+                >
                 <input
+                  class="input"
                   type="number"
                   id="colonist_nutrition"
                   name="colonist_nutrition"
                   step="0.01"
                 />
               </div>
-              <button type="submit">Submit</button>
+              <button class="button" type="submit">Submit</button>
             </form>
 
             <div id="colonist_output_display"></div>
@@ -48,10 +61,10 @@
 
           <div class="crops_container">
             <form id="add_crop_form">
-              <h3>Crops</h3>
+              <h3 class="subtitle">Crops</h3>
               <div class="field">
-                <label for="crop_type">Crop Type</label>
-                <select name="crop_type" id="crop_type">
+                <label class="label" for="crop_type">Crop Type</label>
+                <select class="select" name="crop_type" id="crop_type">
                   <option value="corn">Corn</option>
                   <option value="potato">Potato</option>
                   <option value="rice">Rice</option>
@@ -60,8 +73,9 @@
               </div>
 
               <div class="field">
-                <label for="fertility_perc">Fertility %</label>
+                <label class="label" for="fertility_perc">Fertility %</label>
                 <input
+                  class="input"
                   type="number"
                   name="fertility_perc"
                   id="fertility_perc"
@@ -69,18 +83,23 @@
               </div>
 
               <div class="field">
-                <label for="num_tiles">Number of Tiles</label>
-                <input type="number" name="num_tiles" id="num_tiles" />
+                <label class="label" for="num_tiles">Number of Tiles</label>
+                <input
+                  class="input"
+                  type="number"
+                  name="num_tiles"
+                  id="num_tiles"
+                />
               </div>
 
-              <button type="submit">Submit</button>
+              <button class="button" type="submit">Submit</button>
             </form>
 
             <div id="crop_output_display"></div>
           </div>
         </div>
 
-        <div class="data_container">
+        <div class="data_container box">
           <div>
             Nutrition Needed / Day <span id="nutrition_needed_per_day">0</span>
           </div>
@@ -92,7 +111,7 @@
           <div>Meals / Day <span id="meals_yield_per_day">0</span></div>
         </div>
       </div>
-      <div id="empty_content"></div>
+      <div id="empty_content" class="box"></div>
     </div>
 
     <script src="./js/colonist.js"></script>

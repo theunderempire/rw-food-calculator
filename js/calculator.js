@@ -118,7 +118,11 @@
       }
     }
 
-    updateDisplay();
+    if (profiles.length) {
+      selectProfile(0);
+    } else {
+      updateDisplay();
+    }
   }
 
   function saveToLocalStorage() {
@@ -163,9 +167,9 @@
       nutrition += parseFloat(colonist.nutrition);
       colonistOutputDisplay.append(
         `<div class="colonist_wrapper">
-          <div class="colonist">${colonist.name} ${colonist.nutrition}</div>
+          <div class="colonist">(${colonist.nutrition}) ${colonist.name}</div>
           <button class="edit_colonist" data-idx="${idx}">Edit</button>
-          <button class="delete_colonist" data-idx="${idx}">X</button>
+          <button class="delete_colonist delete" data-idx="${idx}"></button>
         </div>`
       );
     }
@@ -195,7 +199,7 @@
         `<div class="crop_wrapper">
           <div class="crop">${cropEntry.type} ${cropEntry.fertility} ${cropEntry.tiles}</div>
           <button class="edit_crop" data-idx="${idx}">Edit</button>
-          <button class="delete_crop" data-idx="${idx}">X</button>
+          <button class="delete_crop delete" data-idx="${idx}"></button>
         </div>`
       );
     }

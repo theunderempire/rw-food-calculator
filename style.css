@@ -2,23 +2,35 @@
   box-sizing: border-box;
 }
 
+select {
+  width: 100%;
+}
+
 .flex {
   display: flex;
+}
+
+.header {
+  text-align: center;
+  margin-top: 30px;
 }
 
 .container {
   display: flex;
   justify-content: center;
   margin: 30px auto;
-  max-width: 1500px;
+  max-width: 1024px;
   min-height: 600px;
   width: 100%;
 }
 
 #profiles_list {
-  border: 1px solid black;
+  margin-top: 20px;
+  border: 1px solid #ebebf0;
+  border-radius: 10px;
   height: 100%;
   width: 100%;
+  overflow: hidden;
 }
 
 .profile {
@@ -26,12 +38,17 @@
 }
 
 .profile.selected {
-  background: #ddd;
+  background: #ebebf0;
 }
 
 .forms_container {
   display: flex;
   justify-content: space-between;
+}
+
+#add_colonist_form,
+#add_crop_form {
+  flex: 0 1 180px;
 }
 
 .field {
@@ -56,10 +73,36 @@
 
 #colonist_output_display,
 #crop_output_display {
-  width: 200px;
+  width: 210px;
+  border: 1px solid #ebebf0;
+  border-radius: 10px;
+  padding: 10px;
+  margin: 0 10px;
+}
+
+.colonist_wrapper,
+.crop_wrapper {
+  align-items: end;
+  display: flex;
+  column-gap: 5px;
+  margin-bottom: 5px;
+}
+
+.colonist_wrapper .colonist,
+.crop_wrapper .crop {
+  flex: 1 1 100%;
+  overflow: hidden;
+  max-width: 115px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.data_container {
+  margin-top: 20px;
+  border: 1px solid #ebebf0;
+  padding: 10px;
 }
 
 #empty_content {
-  background: #ddd;
   width: 100%;
 }

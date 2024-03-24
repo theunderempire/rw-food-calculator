@@ -15,6 +15,7 @@
   const $mealsPerDay = $("#meals_yield_per_day");
   const $nutritionNeededPerDay = $("#nutrition_needed_per_day");
   const $profilesList = $("#profiles_list");
+  const $profileNameInput = $("#profile_name_input");
   const $rawNutritionPerDay = $("#raw_nutrition_per_day");
   const $yieldPerDay = $("#yield_per_day");
 
@@ -116,12 +117,21 @@
   }
 
   function selectProfile(index) {
+    $profileNameInput.off("change");
+
     const selectedProfile = profiles[index];
 
     currentProfileIndex = index;
 
+    $profileNameInput.val(selectedProfile.name);
     colonists = selectedProfile.colonists;
     crops = selectedProfile.crops;
+
+    console.log("set");
+    $profileNameInput.on("input", () => {
+      profiles[currentProfileIndex].name = $profileNameInput.val();
+      updateDisplay();
+    });
 
     updateDisplay();
   }
